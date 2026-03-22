@@ -47,7 +47,11 @@ class DecisionAgent:
         
         # Collect input signals
         risk_score = monitoring_status.get('risk_score', 0.5)
-        disruption_prob = disruption_prediction.get('has_disruption_probability', 0.5)
+        # PredictionAgent v2 returns probabilities as % (0-100); normalise to 0-1
+        raw_prob = disruption_prediction.get('has_disruption_probability', 50)
+        disruption_prob = raw_prob / 100.0 if raw_prob > 1.0 else raw_prob
+        raw_conf = disruption_prediction.get('confidence', 70)
+        conf_scale = raw_conf / 100.0 if raw_conf > 1.0 else raw_conf
         delay_estimate = disruption_prediction.get('delay_estimate_hours', 0)
         time_savings = optimization.get('time_saved_hours', 0)
         cost_savings = optimization.get('cost_saved_dollars', 0)
@@ -59,7 +63,8 @@ class DecisionAgent:
             delay_estimate=delay_estimate,
             time_savings=time_savings,
             cost_savings=cost_savings,
-            monitoring_status=monitoring_status
+            monitoring_status=monitoring_status,
+            pred_confidence=conf_scale
         )
         
         # Calculate expected improvement
@@ -78,7 +83,7 @@ class DecisionAgent:
             'decision': decision,
             'action': action,
             'reasoning': reasoning,
-            'confidence': confidence,
+            'confidence': round(confidence * 100, 1),  # store as % for dashboard
             'expected_improvement': expected_improvement,
             'risk_level': monitoring_status.get('status', 'normal'),
             'disruption_probability': round(disruption_prob, 3),
@@ -96,14 +101,15 @@ class DecisionAgent:
     
     def _evaluate_decision(self, risk_score: float, disruption_prob: float,
                           delay_estimate: float, time_savings: float,
-                          cost_savings: float, monitoring_status: Dict) -> tuple:
+                          cost_savings: float, monitoring_status: Dict,
+                          pred_confidence: float = 0.7) -> tuple:
         """
         Evaluate which decision to make
         Returns: (decision, action, reasoning, confidence)
         """
         reasoning = []
-        confidence = 0.5
-        
+        confidence = pred_confidence  # start from ML prediction confidence
+
         # Check if we should reroute
         should_reroute = False
         
