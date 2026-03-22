@@ -1,0 +1,11 @@
+from_city,to_city,distance_miles,base_time_hours,disruption_risk
+Houston,Dallas,240,4.0,0.15
+Dallas,Chicago,920,15.3,0.25
+Chicago,NewYork,790,13.2,0.20
+NewYork,Boston,215,3.6,0.18
+Boston,Philadelphia,300,5.0,0.20
+Philadelphia,Washington,140,2.3,0.15
+Washington,Atlanta,650,10.8,0.22
+Atlanta,Miami,660,11.0,0.30
+Miami,Houston,1449,24.1,0.35
+Houston,LosAngeles,1920,32.0,0.40

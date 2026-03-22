@@ -1,0 +1,6 @@
+shipment_id,origin,destination,distance_miles,planned_delivery_hours,inherent_risk,weight_kg,cargo_type,priority
+SAMPLE-001,Houston,Miami,1449.0,24.1,0.35,250,Electronics,STANDARD
+SAMPLE-002,NewYork,LosAngeles,2790.0,46.5,0.42,180,Food,URGENT
+SAMPLE-003,Boston,Dallas,1925.0,32.1,0.28,320,Hazmat,CRITICAL
+SAMPLE-004,Philadelphia,Chicago,790.0,13.2,0.20,150,Electronics,STANDARD
+SAMPLE-005,Atlanta,Washington,640.0,10.7,0.25,200,Food,STANDARD

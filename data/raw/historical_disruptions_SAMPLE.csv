@@ -1,0 +1,9 @@
+shipment_id,disruption_type,severity,delay_hours,resolved_hours
+HIST-001,traffic_delay,0.85,3.2,5.0
+HIST-002,mechanical_issue,0.62,2.1,8.5
+HIST-003,weather_delay,0.45,1.8,3.0
+HIST-004,customs_delay,0.68,4.5,12.0
+HIST-005,traffic_delay,0.72,2.8,4.2
+HIST-006,mechanical_issue,0.58,1.5,6.0
+HIST-007,weather_delay,0.90,5.2,8.0
+HIST-008,customs_delay,0.52,3.0,9.5
